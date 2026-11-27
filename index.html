@@ -103,6 +103,8 @@ h2{font-size:clamp(2.2rem,6vw,3.6rem)}
 .card.c2{background:#E1F0FB;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:center}
 .card.c2 img{width:110px;height:110px;object-fit:cover;border-radius:18px}
 .card.c3{background:#FCE6EF}
+.card.c4{background:var(--lila2)}
+.paso.apagado{opacity:.4}
 
 /* reseñas */
 .dicen{padding:80px 0;background:var(--tinta);color:#fff}
@@ -180,7 +182,7 @@ footer b{font:400 1.4rem var(--d)}
             <label><input type="radio" name="servicio" value="tratamiento capilar"><span>Tratamiento capilar</span></label>
           </div>
         </fieldset>
-        <fieldset class="paso" style="border:0;margin:0">
+        <fieldset class="paso" id="paso-diseno" style="border:0;margin:0">
           <h3><span>2</span>¿Con diseño?</h3>
           <div class="op">
             <label><input type="radio" name="diseno" value="sin diseño"><span>Sin diseño<small>un solo color</small></span></label>
@@ -232,7 +234,7 @@ footer b{font:400 1.4rem var(--d)}
       <div class="card c1"><h3>Estudio privado</h3><p>Un espacio tranquilo y lleno de color en Sarandí, para que la pases bien mientras te hacés las uñas.</p></div>
       <div class="card c2"><div><h3>Press On</h3><p>Uñas con diseño listas para ponerte en casa. Pedilas por WhatsApp.</p></div><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RfnZCcYHRTpdaySVnFywSN3CCgmaSMOtum29rKJmId79nMQJrtM7rqdIoivmAYulLslPDm7IApJXorBKG_ROij-35jWBNnAICfEbsC7cPkLFF4eDqPvr30N-nlXFlyfW6E9arS=w300-h300-k-no" alt="Caja de Press On" loading="lazy"></div>
       <div class="card c3"><h3>Pet friendly</h3><p>Si no tenés con quién dejar a tu mascota, venís con ella.</p></div>
-      <div class="card c1"><h3>Cursos y talleres</h3><p>¿Querés aprender? Consultá por las próximas fechas.</p></div>
+      <div class="card c4"><h3>Cursos y talleres</h3><p>¿Querés aprender? Consultá por las próximas fechas.</p></div>
     </div>
   </div>
 </section>
@@ -276,7 +278,7 @@ footer b{font:400 1.4rem var(--d)}
     var trat=(s==='retiro'||s==='tratamiento capilar'||s==='Press On')?s:s+' '+d;
     return {trat:trat,dia:dia};
   }
-  function act(){var t=texto();res.innerHTML='Tu turno: <b></b>';res.querySelector('b').textContent=t.trat.charAt(0).toUpperCase()+t.trat.slice(1)+', '+t.dia+'.'}
+  function act(){var s=val('servicio'),off=(s==='retiro'||s==='tratamiento capilar'||s==='Press On');document.getElementById('paso-diseno').classList.toggle('apagado',off);var t=texto();res.innerHTML='Tu turno: <b></b>';res.querySelector('b').textContent=t.trat.charAt(0).toUpperCase()+t.trat.slice(1)+', '+t.dia+'.'}
   f.addEventListener('change',act);act();
   f.addEventListener('submit',function(e){
     e.preventDefault();var t=texto(),n=document.getElementById('nombre').value.trim();
